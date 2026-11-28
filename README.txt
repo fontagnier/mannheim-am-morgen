@@ -1,14 +1,28 @@
-MANNHEIM AM MORGEN – ERSTE PWA-VERSION
+MANNHEIM AM MORGEN – NACHRICHTENSTUFE 1
 
-Diese Version ist eine installierbare Web-App-Oberfläche (PWA).
-Wichtig: Noch keine Live-Nachrichten, tägliche Server-Recherche oder Push-Mitteilungen.
-Dafür ist als nächster Schritt ein sicherer Backend-Dienst nötig, der Quellen abruft,
-Meldungen dedupliziert, Zusammenfassungen erstellt und die Ausgabe täglich um 08:30 Uhr bereitstellt.
+Enthalten:
+- index.html: App-Oberfläche mit Laden von news.json
+- fetch_news.py: liest öffentliche RSS-/Atom-Feeds und erzeugt news.json
+- update-news.yml: GitHub-Actions-Ablauf für die tägliche Aktualisierung
 
-Zum Testen:
-1. Dateien auf einen HTTPS-Webhost laden (z.B. eigene Domain oder geeigneter Static-Host).
-2. Die Adresse in Safari auf dem iPhone öffnen.
-3. Teilen -> Zum Home-Bildschirm.
-4. App über das neue Symbol starten.
+WICHTIG:
+Diese erste Stufe zeigt bis zu fünf aktuelle Überschriften und die Kurztexte, die in den Feeds stehen, mit Original-Link. Sie erstellt noch keine KI-Zusammenfassungen und keine unabhängige redaktionelle Einordnung. Es werden keine API-Schlüssel benötigt.
 
-Eine lokale Datei (file://) reicht für die Installation nicht aus.
+Quellen:
+- Stadt Mannheim: https://www.mannheim.de/rss/nachrichten
+- RNZ Mannheim/Metropolregion: https://www.rnz.de/feed/151-RL_metropolregion-mannheim_free.xml
+- RNZ Kultur Regional: https://www.rnz.de/feed/166-RL_Kultur_regional_free.xml
+- RNZ Sport Regional: https://www.rnz.de/feed/163-RL_Sport_regional_free.xml
+- SWR Nachrichten: https://www.swr.de/~rss/index.xml
+
+GitHub-Schritte:
+1. index.html und sw.js im Repository durch die neuen Dateien ersetzen.
+2. fetch_news.py neu ins Hauptverzeichnis hochladen.
+3. In GitHub „Add file“ > „Create new file“ wählen und als Dateiname exakt
+   .github/workflows/update-news.yml eingeben. Inhalt aus update-news.yml einfügen.
+4. Commit changes.
+5. Unter „Actions“ prüfen, ob „Update Mannheim am Morgen“ erfolgreich läuft.
+6. Den ersten Lauf manuell über „Run workflow“ starten.
+
+Zeit:
+Der Ablauf ist auf ungefähr 08:30 Uhr deutscher Ortszeit ausgelegt. GitHub kann geplante Läufe verzögern; eine minutengenaue Zustellung ist nicht garantiert.
