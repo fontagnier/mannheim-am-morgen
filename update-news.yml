@@ -2,7 +2,6 @@ name: Update Mannheim am Morgen
 
 on:
   schedule:
-    # 08:30 in Berlin across CET/CEST (the script skips the non-matching run).
     - cron: "30 6,7 * * *"
   workflow_dispatch:
 
